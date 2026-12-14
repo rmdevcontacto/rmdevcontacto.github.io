@@ -85,6 +85,23 @@
       mix-blend-mode: multiply;
     }
 
+    /* Tamaño uniforme para todas las imágenes de las tarjetas */
+    .card-logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1rem;
+      background: transparent;
+    }
+
+    .card-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
     @media (prefers-color-scheme: dark) {
       .logo {
         mix-blend-mode: screen;
@@ -285,8 +302,8 @@
       <!-- PROYECTO 1: CUBI JUEGOS -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="cubi_juegos.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="cubi_juegos.png" alt="Cubi Juegos" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>Cubi Juegos</h3>
@@ -306,8 +323,8 @@
       <!-- PROYECTO 2: RESULTS SOCCER -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="resultssoccer.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="resultssoccer.jpg" alt="Results Soccer" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>Results Soccer</h3>
@@ -327,8 +344,8 @@
       <!-- PROYECTO 3: SOBRE TEXTO -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="sobretexto.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="sobretexto.png" alt="Sobre Texto" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>Sobre Texto</h3>
@@ -348,8 +365,8 @@
       <!-- PROYECTO 4: EL CRONONAUTA -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="crononauta.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="crononauta.png" alt="El Crononauta" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>El Crononauta</h3>
@@ -369,8 +386,8 @@
       <!-- PROYECTO 5: APUNTA POCHA -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="pocha.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="pocha.png" alt="Apunta Pocha" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>Apunta Pocha</h3>
@@ -390,8 +407,8 @@
       <!-- PROYECTO 6: CARRERA DE OBSTACULOS -->
       <article class="card">
         <div>
-          <div class="logo-container">
-            <img src="rmdev.png" alt="RMDev" class="logo" />
+          <div class="card-logo-container">
+            <img src="rmdev.png" alt="Carrera de obstáculos" class="card-logo" />
           </div>
           <div class="card-top">
             <h3>Carrera de obstáculos</h3>
