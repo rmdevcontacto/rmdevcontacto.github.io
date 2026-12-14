@@ -85,12 +85,12 @@
       mix-blend-mode: multiply;
     }
 
-    /* Tamaño uniforme para todas las imágenes de las tarjetas */
+    /* Imagen a la izquierda, contenido a la derecha */
     .card-logo-container {
+      flex-shrink: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 1rem;
       background: transparent;
     }
 
@@ -100,6 +100,14 @@
       object-fit: contain;
       border-radius: 16px;
       display: block;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -164,23 +172,24 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.65rem;
+      padding: 1.5rem;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--accent);
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
     }
@@ -188,9 +197,10 @@
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .card h3 {
@@ -219,14 +229,21 @@
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .tags {
       display: flex;
       gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
     }
 
     .tag {
@@ -255,6 +272,13 @@
       font-size: 0.88rem;
       color: var(--muted);
       font-style: italic;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     footer {
@@ -301,127 +325,139 @@
 
       <!-- PROYECTO 1: CUBI JUEGOS -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="cubi_juegos_logo.png" alt="Cubi Juegos" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>Cubi Juegos</h3>
-            <span class="status status-live">Disponible</span>
-          </div>
-          <p>Colección de minijuegos y retos rápidos diseñada para Android con una interfaz ágil e intuitiva.</p>
+        <div class="card-logo-container">
+          <img src="cubi_juegos_logo.png" alt="Cubi Juegos" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Entretenimiento</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Cubi Juegos</h3>
+              <span class="status status-live">Disponible</span>
+            </div>
+            <p>Colección de minijuegos y retos rápidos diseñada para Android con una interfaz ágil e intuitiva.</p>
           </div>
-          <a class="card-action" href="https://play.google.com/store/apps/details?id=com.rmdev.cubijuegos" target="_blank" rel="noopener">Ver aplicación →</a>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Entretenimiento</span>
+            </div>
+            <a class="card-action" href="https://play.google.com/store/apps/details?id=com.rmdev.cubijuegos" target="_blank" rel="noopener">Ver aplicación →</a>
+          </div>
         </div>
       </article>
 
       <!-- PROYECTO 2: RESULTS SOCCER -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="resultssoccer.png" alt="Results Soccer" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>Results Soccer</h3>
-            <span class="status status-dev">En proyecto</span>
-          </div>
-          <p>Aplicación para consultar resultados de partidos de regional en directo.</p>
+        <div class="card-logo-container">
+          <img src="resultssoccer.png" alt="Results Soccer" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Deportes</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Results Soccer</h3>
+              <span class="status status-dev">En proyecto</span>
+            </div>
+            <p>Aplicación para consultar resultados de partidos de regional en directo.</p>
           </div>
-          <span class="card-action-muted">Próximamente</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Deportes</span>
+            </div>
+            <span class="card-action-muted">Próximamente</span>
+          </div>
         </div>
       </article>
 
       <!-- PROYECTO 3: SOBRE TEXTO -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="logo_sobretexto.png" alt="Sobre Texto" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>Sobre Texto</h3>
-            <span class="status status-dev">En proyecto</span>
-          </div>
-          <p>Herramienta móvil orientada a aumentar la experiencia con tus novelas favoritas.</p>
+        <div class="card-logo-container">
+          <img src="logo_sobretexto.png" alt="Sobre Texto" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Productividad</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Sobre Texto</h3>
+              <span class="status status-dev">En proyecto</span>
+            </div>
+            <p>Herramienta móvil orientada a aumentar la experiencia con tus novelas favoritas.</p>
           </div>
-          <span class="card-action-muted">Próximamente</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Productividad</span>
+            </div>
+            <span class="card-action-muted">Próximamente</span>
+          </div>
         </div>
       </article>
 
       <!-- PROYECTO 4: EL CRONONAUTA -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="crononauta.png" alt="El Crononauta" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>El Crononauta</h3>
-            <span class="status status-dev">En proyecto</span>
-          </div>
-          <p>Pon a prueba tus conocimientos sobre historia.</p>
+        <div class="card-logo-container">
+          <img src="crononauta.png" alt="El Crononauta" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Historia</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>El Crononauta</h3>
+              <span class="status status-dev">En proyecto</span>
+            </div>
+            <p>Pon a prueba tus conocimientos sobre historia.</p>
           </div>
-          <span class="card-action-muted">Próximamente</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Historia</span>
+            </div>
+            <span class="card-action-muted">Próximamente</span>
+          </div>
         </div>
       </article>
 
       <!-- PROYECTO 5: APUNTA POCHA -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="pocha.png" alt="Apunta Pocha" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>Apunta Pocha</h3>
-            <span class="status status-dev">En proyecto</span>
-          </div>
-          <p>¿Quieres jugar una pocha con tus amigos y no tienes dónde apuntar? Se acabó ese problema.</p>
+        <div class="card-logo-container">
+          <img src="pocha.png" alt="Apunta Pocha" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Historia</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Apunta Pocha</h3>
+              <span class="status status-dev">En proyecto</span>
+            </div>
+            <p>¿Quieres jugar una pocha con tus amigos y no tienes dónde apuntar? Se acabó ese problema.</p>
           </div>
-          <span class="card-action-muted">Próximamente</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Historia</span>
+            </div>
+            <span class="card-action-muted">Próximamente</span>
+          </div>
         </div>
       </article>
 
       <!-- PROYECTO 6: CARRERA DE OBSTACULOS -->
       <article class="card">
-        <div>
-          <div class="card-logo-container">
-            <img src="obstaculos.png" alt="Carrera de obstáculos" class="card-logo" />
-          </div>
-          <div class="card-top">
-            <h3>Carrera de obstáculos</h3>
-            <span class="status status-dev">En proyecto</span>
-          </div>
-          <p>Un juego de habilidad. Esquiva la multitud de obstáculos.</p>
+        <div class="card-logo-container">
+          <img src="obstaculos.png" alt="Carrera de obstáculos" class="card-logo" />
         </div>
-        <div>
-          <div class="tags">
-            <span class="tag">Android</span>
-            <span class="tag">Historia</span>
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <h3>Carrera de obstáculos</h3>
+              <span class="status status-dev">En proyecto</span>
+            </div>
+            <p>Un juego de habilidad. Esquiva la multitud de obstáculos.</p>
           </div>
-          <span class="card-action-muted">Próximamente</span>
+          <div class="card-footer">
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Historia</span>
+            </div>
+            <span class="card-action-muted">Próximamente</span>
+          </div>
         </div>
       </article>
 
