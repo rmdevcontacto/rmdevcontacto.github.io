@@ -21,6 +21,97 @@
       --status-dev-text: #92400e;
     }
 
+    header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 2.25rem;
+  margin-bottom: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.header-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 0.65rem;
+}
+
+.header-title span {
+  color: var(--accent);
+}
+
+.logo-container {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  background: var(--bg);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  isolation: isolate;
+}
+
+.logo {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo {
+    mix-blend-mode: screen;
+  }
+}
+
+.bio {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin-top: 0;
+  max-width: 560px;
+}
+
+.bio strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .logo {
+    max-width: 260px;
+  }
+
+  .bio {
+    margin: 0 auto;
+  }
+}
+
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0b0f19;
@@ -311,9 +402,13 @@
     <div class="logo-container">
       <img src="rmdev.png" alt="RMDev" class="logo" />
     </div>
-    <p class="bio">
-      Desarrollo de aplicaciones móviles para Android y herramientas digitales enfocadas en la sencillez, el rendimiento y una experiencia de usuario cuidada.
-    </p>
+    <div class="header-content">
+      <div class="header-eyebrow">Estudio Indie · RM Dev</div>
+      <h1 class="header-title">Apps útiles, rápidas y <span>hechas a medida</span></h1>
+      <p class="bio">
+        Desarrollo de aplicaciones móviles para <strong>Android</strong> y herramientas digitales enfocadas en la <strong>sencillez</strong>, el <strong>rendimiento</strong> y una experiencia de usuario cuidada.
+      </p>
+    </div>
   </header>
 
   <main>
